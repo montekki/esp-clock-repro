@@ -1,0 +1,24 @@
+[package]
+name = "esp-clock-repro"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+
+[dependencies]
+esp-hal = { version = "1.0.0", features = ["esp32c6", "rt", "unstable", "log-04"] }
+esp-backtrace = { version = "0.18.1", features = ["esp32c6", "panic-handler", "println"] }
+esp-println = { version = "0.16.1", features = ["default", "esp32c6", "log-04"] }
+esp-alloc = { version = "0.9.0", features = ["esp32c6"] }
+esp-bootloader-esp-idf = { version = "0.4.0", features = ["esp32c6"] }
+log = "0.4"
+
+# Uncomment this block to reproduce the old `swarm` ESP stack pin.
+# It overrides the released crates above with the same monorepo revision
+# that `swarm` was using when `Clocks::get().apb_clock` printed 40 MHz.
+#
+[patch.crates-io]
+esp-alloc = { git = "https://github.com/esp-rs/esp-hal.git", rev = "e27a8d262359a094af9449b1bbae3d8278c16d5b" }
+esp-backtrace = { git = "https://github.com/esp-rs/esp-hal.git", rev = "e27a8d262359a094af9449b1bbae3d8278c16d5b" }
+esp-hal = { git = "https://github.com/esp-rs/esp-hal.git", rev = "e27a8d262359a094af9449b1bbae3d8278c16d5b" }
+esp-println = { git = "https://github.com/esp-rs/esp-hal.git", rev = "e27a8d262359a094af9449b1bbae3d8278c16d5b" }
+esp-bootloader-esp-idf = { git = "https://github.com/esp-rs/esp-hal.git", rev = "e27a8d262359a094af9449b1bbae3d8278c16d5b" }

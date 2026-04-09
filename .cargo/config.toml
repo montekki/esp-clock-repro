@@ -1,0 +1,13 @@
+[build]
+target = "riscv32imac-unknown-none-elf"
+
+[target.riscv32imac-unknown-none-elf]
+runner = "espflash flash --monitor"
+rustflags = ["-C", "link-arg=-Tlinkall.x", "-C", "force-frame-pointers", "-C", "linker=rust-lld"]
+
+[env]
+ESP_LOG = "info"
+
+[alias]
+build-c6 = "build --release"
+run-c6 = "run --release"
